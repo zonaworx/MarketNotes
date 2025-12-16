@@ -4,9 +4,10 @@ import { ArrowLeft } from 'lucide-react';
 interface SignUpPageProps {
   onBack: () => void;
   onSignUpSuccess: (name: string, email: string) => void;
+  onNavigateToLogin: () => void;
 }
 
-export const SignUpPage: React.FC<SignUpPageProps> = ({ onBack, onSignUpSuccess }) => {
+export const SignUpPage: React.FC<SignUpPageProps> = ({ onBack, onSignUpSuccess, onNavigateToLogin }) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
@@ -69,7 +70,7 @@ export const SignUpPage: React.FC<SignUpPageProps> = ({ onBack, onSignUpSuccess 
           </button>
           
           <p className="text-center text-stone-500 text-sm mt-4">
-            Already have an account? <span className="text-stone-900 font-medium cursor-pointer hover:underline">Log in</span>
+            Already have an account? <button type="button" onClick={onNavigateToLogin} className="text-stone-900 font-medium cursor-pointer hover:underline bg-transparent border-0 p-0">Log in</button>
           </p>
         </form>
       </div>

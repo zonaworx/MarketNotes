@@ -182,11 +182,23 @@ const App: React.FC = () => {
 
   // Route Views (Full page overlays)
   if (view === 'login') {
-      return <LoginPage onBack={() => setView('home')} onLoginSuccess={handleAuthSuccess} />;
+      return (
+        <LoginPage 
+          onBack={() => setView('home')} 
+          onLoginSuccess={handleAuthSuccess} 
+          onNavigateToSignUp={() => setView('signup')}
+        />
+      );
   }
 
   if (view === 'signup') {
-      return <SignUpPage onBack={() => setView('home')} onSignUpSuccess={handleAuthSuccess} />;
+      return (
+        <SignUpPage 
+          onBack={() => setView('home')} 
+          onSignUpSuccess={handleAuthSuccess} 
+          onNavigateToLogin={() => setView('login')}
+        />
+      );
   }
 
   // Helper to render Main Content based on Tab
